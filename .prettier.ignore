@@ -1,0 +1,7 @@
+/dist/*
+/html/*
+.1local
+/node_modules/**
+**/*.svg
+**/*.sh
+/public/*
