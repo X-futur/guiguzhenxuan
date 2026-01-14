@@ -9,5 +9,6 @@ module.exports = {
   rules: {
     'no-empty-source': null,
     'unit-no-unknown': [true, { ignoreUnits: ['rpx'] }], // 针对小程序等特殊单位
+    'selector-class-pattern': '^[a-z][a-z0-9-_]*$',
   },
 }
