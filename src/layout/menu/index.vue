@@ -41,19 +41,19 @@
   </template>
 </template>
 
-<script setup lang="ts">
-defineProps(['menuList'])
-</script>
-
 <script lang="ts">
-import { useRouter } from 'vue-router'
 export default {
   name: 'Menu',
 }
+</script>
+
+<script lang="ts" setup>
+import { useRouter } from 'vue-router'
+defineProps(['menuList'])
 
 let $route = useRouter()
 const goRoute = (vc: any) => {
-  $route.push(vc.path)
+  $route.push(vc.index)
 }
 </script>
 

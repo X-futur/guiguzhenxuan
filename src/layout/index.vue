@@ -18,7 +18,7 @@
     <div class="layout_tabbar"></div>
     <!-- 内容区域 -->
     <div class="layout_content">
-      <p style="height: 10000px">内容区域</p>
+      <Main></Main>
     </div>
   </div>
 </template>
@@ -26,6 +26,7 @@
 <script lang="ts" setup>
 import logo from './logo/index.vue'
 import Menu from './menu/index.vue'
+import Main from './main/index.vue'
 
 // 获取用户相关的小仓库
 import useUserStore from '@/store/modules/user'

@@ -12,16 +12,27 @@ export const constantRoute = [
     },
   },
   {
-    // 登录成功展示数据
+    //登录成功以后展示数据的路由
     path: '/',
-    name: 'layout',
     component: () => import('@/layout/index.vue'),
+    name: 'layout',
     meta: {
-      title: '首页',
+      title: '',
       hidden: false,
-      icon: 'HomeFilled',
+      icon: '',
     },
     redirect: '/home',
+    children: [
+      {
+        path: '/home',
+        component: () => import('@/views/home/index.vue'),
+        meta: {
+          title: '首页',
+          hidden: false,
+          icon: 'HomeFilled',
+        },
+      },
+    ],
   },
   {
     path: '/screen',
@@ -77,7 +88,7 @@ export const constantRoute = [
     ],
   },
   {
-    path: '/product',
+    path: '/layout',
     name: 'product',
     component: () => import('@/layout/index.vue'),
     meta: {
@@ -85,10 +96,10 @@ export const constantRoute = [
       hidden: false,
       icon: 'Goods',
     },
-    redirect: '/product/trademark',
+    redirect: '/layout/trademark',
     children: [
       {
-        path: 'product/attr',
+        path: '/layout/attr',
         name: 'attr',
         component: () => import('@/views/product/attr/index.vue'),
         meta: {
@@ -98,7 +109,7 @@ export const constantRoute = [
         },
       },
       {
-        path: 'product/trademark',
+        path: '/layout/trademark',
         name: 'trademark',
         component: () => import('@/views/product/trademark/index.vue'),
         meta: {
@@ -108,7 +119,7 @@ export const constantRoute = [
         },
       },
       {
-        path: 'product/spu',
+        path: '/layout/spu',
         name: 'spu',
         component: () => import('@/views/product/spu/index.vue'),
         meta: {
@@ -118,7 +129,7 @@ export const constantRoute = [
         },
       },
       {
-        path: 'product/sku',
+        path: '/layout/sku',
         name: 'sku',
         component: () => import('@/views/product/sku/index.vue'),
         meta: {
