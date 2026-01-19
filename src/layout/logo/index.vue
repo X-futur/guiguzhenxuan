@@ -24,12 +24,13 @@ export default {
   align-items: center;
   padding: 10px;
   img {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
   }
   p {
     font-size: $base-logo-title-fontSize;
     margin-left: 10px;
+    white-space: nowrap;
   }
 }
 </style>

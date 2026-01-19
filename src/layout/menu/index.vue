@@ -57,4 +57,28 @@ const goRoute = (vc: any) => {
 }
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss">
+// 修改折叠状态下二级菜单的背景色
+.el-menu--popup {
+  background-color: #001529 !important;
+  min-width: 200px !important;
+}
+
+.el-menu--popup .el-menu-item,
+.el-menu--popup .el-sub-menu__title {
+  background-color: #001529 !important;
+  color: white !important;
+}
+
+.el-menu--popup .el-menu-item:hover,
+.el-menu--popup .el-sub-menu__title:hover {
+  background-color: #0c2135 !important;
+  color: #bfa !important;
+}
+
+// 修改不折叠状态下菜单的hover样式
+.el-menu:not(.el-menu--collapse) .el-menu-item:hover,
+.el-menu:not(.el-menu--collapse) .el-sub-menu__title:hover {
+  color: #bfa !important;
+}
+</style>

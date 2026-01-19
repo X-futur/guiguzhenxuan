@@ -1,4 +1,8 @@
 {
   "files": [],
-  "references": [{ "path": "./tsconfig.app.json" }, { "path": "./tsconfig.node.json" }]
+  "references": [{ "path": "./tsconfig.app.json" }, { "path": "./tsconfig.node.json" }],
+  "compilerOptions": {
+    "target": "ES2015", // 将 target 从 "ES5" 改为 "ES2015" 或更高版本
+    "lib": ["ES2015", "DOM"]
+  } // 确保包含 ES2015 库
 }

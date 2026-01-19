@@ -46,7 +46,7 @@ export const constantRoute = [
   },
   {
     // 权限管理一级路由
-    path: '/layout',
+    path: '/acl',
     component: () => import('@/layout/index.vue'),
     meta: {
       title: '权限管理',
@@ -56,7 +56,7 @@ export const constantRoute = [
     children: [
       // 二级路由
       {
-        path: '/layout/user',
+        path: '/acl/user',
         name: 'user',
         component: () => import('@/views/acl/user/index.vue'),
         meta: {
@@ -66,7 +66,7 @@ export const constantRoute = [
         },
       },
       {
-        path: '/layout/role',
+        path: '/acl/role',
         name: 'role',
         component: () => import('@/views/acl/role/index.vue'),
         meta: {
@@ -76,7 +76,7 @@ export const constantRoute = [
         },
       },
       {
-        path: '/layout/menu',
+        path: '/acl/menu',
         name: 'menu',
         component: () => import('@/views/acl/menu/index.vue'),
         meta: {
@@ -88,7 +88,7 @@ export const constantRoute = [
     ],
   },
   {
-    path: '/layout',
+    path: '/product',
     name: 'product',
     component: () => import('@/layout/index.vue'),
     meta: {
@@ -96,10 +96,10 @@ export const constantRoute = [
       hidden: false,
       icon: 'Goods',
     },
-    redirect: '/layout/trademark',
+    // redirect: '/product/trademark',
     children: [
       {
-        path: '/layout/attr',
+        path: '/product/attr',
         name: 'attr',
         component: () => import('@/views/product/attr/index.vue'),
         meta: {
@@ -109,7 +109,7 @@ export const constantRoute = [
         },
       },
       {
-        path: '/layout/trademark',
+        path: '/product/trademark',
         name: 'trademark',
         component: () => import('@/views/product/trademark/index.vue'),
         meta: {
@@ -119,7 +119,7 @@ export const constantRoute = [
         },
       },
       {
-        path: '/layout/spu',
+        path: '/product/spu',
         name: 'spu',
         component: () => import('@/views/product/spu/index.vue'),
         meta: {
@@ -129,7 +129,7 @@ export const constantRoute = [
         },
       },
       {
-        path: '/layout/sku',
+        path: '/product/sku',
         name: 'sku',
         component: () => import('@/views/product/sku/index.vue'),
         meta: {

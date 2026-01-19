@@ -20,6 +20,9 @@ import router from './router'
 // 引入状态管理
 import pinia from './store'
 
+// 引入路由守卫
+import '@/permission'
+
 // 获取实例对象
 const app = createApp(App)
 

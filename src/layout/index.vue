@@ -6,6 +6,9 @@
       <!-- 展示菜单栏和滚动组件 -->
       <el-scrollbar class="scrollbar">
         <el-menu
+          :collapse="LayOutSettingStore.fold ? true : false"
+          :default-active="$route.path"
+          :unique-opened="true"
           background-color="$base-menu-background"
           text-color="white"
           active-text-color="#bfa"
@@ -15,9 +18,11 @@
       </el-scrollbar>
     </div>
     <!-- 顶部导航 -->
-    <div class="layout_tabbar"></div>
+    <div class="layout_tabbar" :class="{ fold: LayOutSettingStore.fold ? true : false }">
+      <Tabbar></Tabbar>
+    </div>
     <!-- 内容区域 -->
-    <div class="layout_content">
+    <div class="layout_content" :class="{ fold: LayOutSettingStore.fold ? true : false }">
       <Main></Main>
     </div>
   </div>
@@ -27,17 +32,23 @@
 import logo from './logo/index.vue'
 import Menu from './menu/index.vue'
 import Main from './main/index.vue'
-
+import Tabbar from './tabbar/index.vue'
+import { useRoute } from 'vue-router'
 // 获取用户相关的小仓库
 import useUserStore from '@/store/modules/user'
+import useLayOutSettingStore from '@/store/modules/setting'
+
 let userStore = useUserStore()
+let LayOutSettingStore = useLayOutSettingStore()
+
+// 获取路由对象
+let $route = useRoute()
 </script>
 
 <style lang="scss" scoped>
 .layout_container {
   width: 100%;
   height: 100vh;
-  background-color: #bfc;
 
   .layout_slider {
     color: white;
@@ -58,12 +69,17 @@ let userStore = useUserStore()
     position: fixed;
     top: 0;
     left: $base-menu-width;
+    background-color: #bfa;
 
     width: calc(100% - $base-menu-width);
     height: $base-tabbar-height;
-    background-color: pink;
 
     transition: all 0.3s;
+
+    &.fold {
+      left: $base-menu-min-width;
+      width: calc(100vw - $base-menu-min-width);
+    }
   }
 
   .layout_content {
@@ -73,10 +89,14 @@ let userStore = useUserStore()
 
     width: calc(100% - $base-menu-width);
     height: calc(100vh - $base-tabbar-height);
-    background-color: #ffa;
     padding: 20px;
     overflow: auto;
     transition: all 0.3s;
+
+    &.fold {
+      left: $base-menu-min-width;
+      width: calc(100vw - $base-menu-min-width);
+    }
   }
 }
 </style>

@@ -37,9 +37,11 @@ import { useRouter } from 'vue-router'
 // 引入提示框组件
 import { ElNotification } from 'element-plus'
 import { getCurrentTime } from '@/utils/time'
+import { useRoute } from 'vue-router'
 
 let loading = ref(false)
 let router = useRouter()
+let route = useRoute()
 let useStore = useUserStore()
 
 let loginForm = reactive({
@@ -83,7 +85,8 @@ const login = async () => {
   loading.value = true
   try {
     await useStore.userLogin(loginForm)
-    router.push('/')
+    let redirect: any = route.query.redirect
+    router.push({ path: redirect || '/' })
     ElNotification({
       title: '登录成功',
       message: `${getCurrentTime()}好，欢迎来到硅谷甄选`,

@@ -4,29 +4,22 @@ export interface loginForm {
   password: string
 }
 
-// 登录接口返回数据的类型
-interface dataType {
-  token?: string
-  message?: string
-}
-export interface loginResponseData {
+export interface responseData {
   code: number
-  data: dataType
+  message: string
+  ok: boolean
 }
 
-// 获取用户信息接口返回的数据类型
-interface userInfoType {
-  userId: number
-  avatar: string
-  username: string
-  password: string
-  desc: string
-  roles: string[]
-  buttons: string[]
-  resource: string[]
-  token: string
+export interface loginResponseData extends responseData {
+  data: string
 }
-export interface userInfoResponseData {
-  code: number
-  data: userInfoType
+
+export interface userInfoResponseData extends responseData {
+  data: {
+    avatar: string
+    buttons: string[]
+    name: string
+    roles: string[]
+    routes: string[]
+  }
 }
