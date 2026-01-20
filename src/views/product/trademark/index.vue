@@ -1,5 +1,5 @@
 <template>
-  <el-card class="box-card">
+  <el-card>
     <el-button
       class="btn-add"
       type="primary"
@@ -25,7 +25,13 @@
             icon="Edit"
             @click="editTrademark(row)"
           ></el-button>
-          <el-popconfirm width="220" title="您确定要删除该品牌吗？" confirm-button-text="确定" cancel-button-text="取消" @confirm="deleteTrademark(row)">
+          <el-popconfirm
+            width="220"
+            title="您确定要删除该品牌吗？"
+            confirm-button-text="确定"
+            cancel-button-text="取消"
+            @confirm="deleteTrademark(row)"
+          >
             <template #reference>
               <el-button type="primary" size="small" icon="Delete"></el-button>
             </template>
