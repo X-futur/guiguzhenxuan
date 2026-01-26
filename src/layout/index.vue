@@ -45,13 +45,13 @@ let LayOutSettingStore = useLayOutSettingStore()
 let $route = useRoute()
 </script>
 
-<style lang="scss" scoped>
+<style lang="scss">
 .layout_container {
   width: 100%;
   height: 100vh;
 
   .layout_slider {
-    color: white;
+    // color: white;
     width: $base-menu-width;
     height: 100vh;
     background: $base-menu-background;
@@ -69,7 +69,6 @@ let $route = useRoute()
     position: fixed;
     top: 0;
     left: $base-menu-width;
-    background-color: #bfa;
 
     width: calc(100% - $base-menu-width);
     height: $base-tabbar-height;

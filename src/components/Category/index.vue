@@ -54,9 +54,8 @@
 </template>
 
 <script lang="ts" setup>
-import Index from '@/layout/index.vue'
 import useCategoryStore from '@/store/modules/category'
-import { onMounted, ref } from 'vue'
+import { onMounted } from 'vue'
 
 defineProps(['scene'])
 

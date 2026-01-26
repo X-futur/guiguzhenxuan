@@ -194,3 +194,9 @@ pre {
   font-family: monospace, monospace;
   font-size: 1em;
 }
+
+// 修补暗黑模式对背景不生效问题
+body {
+  background-color: var(--el-bg-color);
+  color: var(--el-text-color-primary);
+}

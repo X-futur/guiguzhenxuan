@@ -15,14 +15,14 @@
         <el-table-column label="序号" width="100" type="index"></el-table-column>
         <el-table-column label="属性名称" prop="attrName"></el-table-column>
         <el-table-column label="属性值">
-          <template #="{ row, $index }">
-            <el-tag style="margin: 3px" v-for="(item, index) in row.attrValueList" :key="item.id">
+          <template #="{ row }">
+            <el-tag style="margin: 3px" v-for="item in row.attrValueList" :key="item.id">
               {{ item.valueName }}</el-tag
             >
           </template>
         </el-table-column>
         <el-table-column label="操作" width="150">
-          <template #="{ row, $index }">
+          <template #="{ row }">
             <el-button type="primary" size="small" icon="Edit" @click="editAttr(row)"></el-button>
             <el-popconfirm
               :title="`您确定要删除【${row.attrName}】吗？`"
@@ -37,7 +37,7 @@
       </el-table>
     </div>
 
-    <div v-show="scene == 0">
+    <div v-show="scene == 2">
       <el-form :inline="true" class="inline-form">
         <el-form-item label="属性名称">
           <el-input v-model="attrParams.attrName"></el-input>
@@ -71,7 +71,7 @@
           </template>
         </el-table-column>
         <el-table-column label="属性值操作" align="center">
-          <template #="{ row, $index }">
+          <template #="{ $index }">
             <el-button type="danger" icon="Delete" circle @click="deleteAttr($index)" />
           </template>
         </el-table-column>
@@ -90,9 +90,6 @@ import { reqAddOrUpdateAttr, reqDeleteAttr, reqGetAttr } from '@/api/product/att
 import useCategoryStore from '@/store/modules/category'
 import { watch, ref, reactive, nextTick, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
-import { TurnOff } from '@element-plus/icons-vue'
-import { reorderArray } from 'element-plus/es/components/roving-focus-group/index.mjs'
-import { get } from 'node_modules/axios/index.d.cts'
 
 let categoryStore = useCategoryStore()
 let scene = ref<number>(1) // 1属性列表 0添加属性
@@ -136,7 +133,7 @@ const addAttr = () => {
     categoryId: categoryStore.c3Id,
     categoryLevel: 3,
   })
-  scene.value = 0
+  scene.value = 2
 }
 
 // 添加属性值
@@ -159,12 +156,12 @@ const deleteAttr = ($index: number) => {
 }
 
 const editAttr = (row: Attr) => {
-  scene.value = 0
+  scene.value = 2
   Object.assign(attrParams, row)
 }
 
 const deleteAttrValue = async (attrId: number) => {
-  let result = await reqDeleteAttr(attrId)
+  let result: any = await reqDeleteAttr(attrId)
   if (result.code == 200) {
     ElMessage({
       type: 'success',
@@ -194,9 +191,10 @@ const save = async () => {
     })
     getAttr()
   } else {
+    console.log(result)
     ElMessage({
       type: 'error',
-      message: '操作失败',
+      message: result.message,
     })
   }
 }

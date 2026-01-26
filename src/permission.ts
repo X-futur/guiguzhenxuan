@@ -10,7 +10,7 @@ import setting from '@/setting'
 nprogress.configure({ showSpinner: false }) // 取消进度条之后的小球
 
 // 路由前置守卫
-router.beforeEach(async (to, from, next) => {
+router.beforeEach(async (to, _from, next) => {
   nprogress.start() // 开启进度条
   // 获取到用户仓库相关数据
   const userStore = useUserStore()
@@ -32,7 +32,7 @@ router.beforeEach(async (to, from, next) => {
       } else {
         try {
           await userStore.userInfo()
-          next()
+          next({ ...to, replace: true })
         } catch (error) {
           // 获取不到用户信息:token过期、用户手动修改token
           await userStore.userLogout()
@@ -50,6 +50,6 @@ router.beforeEach(async (to, from, next) => {
 })
 
 // 路由后置守卫
-router.afterEach((to, from) => {
+router.afterEach(() => {
   nprogress.done()
 })

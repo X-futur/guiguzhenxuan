@@ -24,7 +24,6 @@
 </template>
 
 <script setup lang="ts">
-import { Expand, Fold, ArrowRight } from '@element-plus/icons-vue'
 import useLayOutSettingStore from '@/store/modules/setting'
 import { useRoute } from 'vue-router'
 

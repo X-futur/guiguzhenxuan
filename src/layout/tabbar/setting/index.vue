@@ -1,7 +1,28 @@
 <template>
   <el-button size="small" icon="Refresh" circle @click="updateRefsh"></el-button>
   <el-button size="small" icon="FullScreen" circle @click="fullScreen"></el-button>
-  <el-button size="small" icon="Setting" circle></el-button>
+  <el-popover placement="bottom" title="主题设置" :width="300" trigger="hover">
+    <!-- 表单元素 -->
+    <el-form>
+      <el-form-item label="主题颜色">
+        <el-color-picker @change="setColor" v-model="color" size="small" show-alpha />
+      </el-form-item>
+      <el-form-item label="暗黑模式">
+        <el-switch
+          @change="changeDark"
+          v-model="dark"
+          class="mt-2"
+          style="margin-left: 24px"
+          inline-prompt
+          active-icon="MoonNight"
+          inactive-icon="Sunny"
+        />
+      </el-form-item>
+    </el-form>
+    <template #reference>
+      <el-button size="small" icon="Setting" circle></el-button>
+    </template>
+  </el-popover>
   <img
     :src="userStore.avatar"
     style="width: 24px; height: 24px; margin: 0px 10px; border-radius: 50%"
@@ -63,6 +84,41 @@ const logout = async () => {
   await userStore.userLogout()
   router.push({ path: '/login', query: { redirect: $route.path } })
 }
+
+const changeDark = (val: boolean) => {
+  const html = document.documentElement
+  if (val) {
+    html.classList.add('dark')
+  } else {
+    html.classList.remove('dark')
+  }
+}
+
+const color = ref('')
+const setColor = () => {
+  const html = document.documentElement
+  const primaryColor = color.value
+
+  // 1. 设置主色
+  html.style.setProperty('--el-color-primary', primaryColor)
+
+  // 2. 生成 light-1 到 light-9 的颜色梯度
+  // 核心逻辑：将主色与白色 (#ffffff) 进行不同比例的混合
+  for (let i = 1; i <= 9; i++) {
+    // 这里使用纯 CSS 的 color-mix 实现（现代浏览器支持极好）
+    // 如果需要兼容极老版本浏览器，则需要写个 JS 函数算 RGB
+    html.style.setProperty(
+      `--el-color-primary-light-${i}`,
+      `color-mix(in srgb, ${primaryColor}, white ${i * 10}%)`,
+    )
+  }
+
+  // 3. 设置暗色（用于 Hover 时的深色效果，通常混合黑色）
+  html.style.setProperty(
+    '--el-color-primary-dark-2',
+    `color-mix(in srgb, ${primaryColor}, black 20%)`,
+  )
+}
 </script>
 
-<style scoped lang="scss"></style>
+<style lang="scss"></style>

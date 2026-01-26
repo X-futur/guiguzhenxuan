@@ -8,6 +8,7 @@ export interface UserState {
   menuRoutes: RouteRecordRaw[] // 菜单路由
   username: string
   avatar: string
+  buttons: string[]
 }
 
 export interface CategoryState {

@@ -1,5 +1,4 @@
 import request from '@/utils/request'
-import { id } from 'element-plus/es/locales.mjs'
 import type { CategoryResponseData, AttrResponseData, Attr } from './type'
 
 enum API {

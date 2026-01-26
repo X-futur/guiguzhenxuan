@@ -1,4 +1,4 @@
-import { defineConfig, loadEnv} from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import path from 'path'
 import process from 'process'
@@ -7,18 +7,18 @@ import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 import { viteMockServe } from 'vite-plugin-mock'
 
 // https://vite.dev/config/
-export default defineConfig(({command, mode}) => {
-  let env = loadEnv(mode, process.cwd());
-  return{
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd())
+  return {
     plugins: [
       vue(),
       createSvgIconsPlugin({
         iconDirs: [path.resolve(process.cwd(), 'src/assets/icons')],
-        symbolId: 'icon-[dir]-[name]',
+        symbolId: 'icon-[name]',
       }),
       viteMockServe({
-      localEnabled: command === 'serve',//保证开发阶段可以使用mock接口
-    })
+        enable: false, //禁用mock接口，使用真实API
+      }),
     ],
 
     resolve: {
@@ -31,8 +31,8 @@ export default defineConfig(({command, mode}) => {
       preprocessorOptions: {
         scss: {
           additionalData: '@import "@/styles/variable.scss";',
-        }
-      }
+        },
+      },
     },
     server: {
       proxy: {
@@ -42,9 +42,9 @@ export default defineConfig(({command, mode}) => {
           // 需要代理跨域
           changeOrigin: true,
           // 重写路径: 去掉路径中的 /api
-          rewrite: (path) => path.replace(/^\/api/, '')
-        }
-      }
-    }
+          rewrite: (path) => path.replace(/^\/api/, ''),
+        },
+      },
+    },
   }
 })

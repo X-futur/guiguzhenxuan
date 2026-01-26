@@ -23,6 +23,11 @@ import pinia from './store'
 // 引入路由守卫
 import '@/permission'
 
+//暗黑模式需要的样式
+import 'element-plus/theme-chalk/dark/css-vars.css'
+
+import SvgIcon from '@/components/SvgIcon/index.vue'
+
 // 获取实例对象
 const app = createApp(App)
 
@@ -36,5 +41,7 @@ app.use(globalComponent) // 安装全局组件
 app.use(router) // 使用路由
 
 app.use(pinia) // 安装状态管理
+app.component('SvgIcon', SvgIcon)
+
 // 挂载
 app.mount('#app')

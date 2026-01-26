@@ -36,7 +36,7 @@ export const constantRoute = [
   },
   {
     path: '/screen',
-    name: 'screen',
+    name: 'Screen',
     component: () => import('@/screen/index.vue'),
     meta: {
       title: '数据大屏',
@@ -44,102 +44,7 @@ export const constantRoute = [
       icon: 'platform',
     },
   },
-  {
-    // 权限管理一级路由
-    path: '/acl',
-    component: () => import('@/layout/index.vue'),
-    meta: {
-      title: '权限管理',
-      hidden: false,
-      icon: 'Lock',
-    },
-    children: [
-      // 二级路由
-      {
-        path: '/acl/user',
-        name: 'user',
-        component: () => import('@/views/acl/user/index.vue'),
-        meta: {
-          title: '用户管理',
-          hidden: false,
-          icon: 'User',
-        },
-      },
-      {
-        path: '/acl/role',
-        name: 'role',
-        component: () => import('@/views/acl/role/index.vue'),
-        meta: {
-          title: '角色管理',
-          hidden: false,
-          icon: 'UserFilled',
-        },
-      },
-      {
-        path: '/acl/menu',
-        name: 'menu',
-        component: () => import('@/views/acl/menu/index.vue'),
-        meta: {
-          title: '菜单管理',
-          hidden: false,
-          icon: 'List',
-        },
-      },
-    ],
-  },
-  {
-    path: '/product',
-    name: 'product',
-    component: () => import('@/layout/index.vue'),
-    meta: {
-      title: '商品管理',
-      hidden: false,
-      icon: 'Goods',
-    },
-    // redirect: '/product/trademark',
-    children: [
-      {
-        path: '/product/attr',
-        name: 'attr',
-        component: () => import('@/views/product/attr/index.vue'),
-        meta: {
-          title: '属性管理',
-          hidden: false,
-          icon: 'ChromeFilled',
-        },
-      },
-      {
-        path: '/product/trademark',
-        name: 'trademark',
-        component: () => import('@/views/product/trademark/index.vue'),
-        meta: {
-          title: '品牌管理',
-          hidden: false,
-          icon: 'ShoppingCartFull',
-        },
-      },
-      {
-        path: '/product/spu',
-        name: 'spu',
-        component: () => import('@/views/product/spu/index.vue'),
-        meta: {
-          title: 'SPU管理',
-          hidden: false,
-          icon: 'Calendar',
-        },
-      },
-      {
-        path: '/product/sku',
-        name: 'sku',
-        component: () => import('@/views/product/sku/index.vue'),
-        meta: {
-          title: 'SKU管理',
-          hidden: false,
-          icon: 'Orange',
-        },
-      },
-    ],
-  },
+
   {
     // 404页面
     path: '/404',
@@ -151,10 +56,114 @@ export const constantRoute = [
       icon: 'DocumentDelete',
     },
   },
+]
+
+export const asyncRoute = [
+  {
+    // 权限管理一级路由
+    path: '/acl',
+    name: 'Acl',
+    component: () => import('@/layout/index.vue'),
+    meta: {
+      title: '权限管理',
+      hidden: false,
+      icon: 'Lock',
+    },
+    children: [
+      // 二级路由
+      {
+        path: '/acl/user',
+        name: 'User',
+        component: () => import('@/views/acl/user/index.vue'),
+        meta: {
+          title: '用户管理',
+          hidden: false,
+          icon: 'User',
+        },
+      },
+      {
+        path: '/acl/role',
+        name: 'Role',
+        component: () => import('@/views/acl/role/index.vue'),
+        meta: {
+          title: '角色管理',
+          hidden: false,
+          icon: 'UserFilled',
+        },
+      },
+      {
+        path: '/acl/menu',
+        name: 'Permission',
+        component: () => import('@/views/acl/menu/index.vue'),
+        meta: {
+          title: '菜单管理',
+          hidden: false,
+          icon: 'List',
+        },
+      },
+    ],
+  },
+  {
+    path: '/product',
+    name: 'Product',
+    component: () => import('@/layout/index.vue'),
+    meta: {
+      title: '商品管理',
+      hidden: false,
+      icon: 'Goods',
+    },
+    // redirect: '/product/trademark',
+    children: [
+      {
+        path: '/product/attr',
+        name: 'Attr',
+        component: () => import('@/views/product/attr/index.vue'),
+        meta: {
+          title: '属性管理',
+          hidden: false,
+          icon: 'ChromeFilled',
+        },
+      },
+      {
+        path: '/product/trademark',
+        name: 'Trademark',
+        component: () => import('@/views/product/trademark/index.vue'),
+        meta: {
+          title: '品牌管理',
+          hidden: false,
+          icon: 'ShoppingCartFull',
+        },
+      },
+      {
+        path: '/product/spu',
+        name: 'Spu',
+        component: () => import('@/views/product/spu/index.vue'),
+        meta: {
+          title: 'SPU管理',
+          hidden: false,
+          icon: 'Calendar',
+        },
+      },
+      {
+        path: '/product/sku',
+        name: 'Sku',
+        component: () => import('@/views/product/sku/index.vue'),
+        meta: {
+          title: 'SKU管理',
+          hidden: false,
+          icon: 'Orange',
+        },
+      },
+    ],
+  },
+]
+
+export const anyRoute = [
   {
     // 匹配任意路径，重定向到 404 页面
     path: '/:pathMatch(.*)*',
     redirect: '/404',
+    name: 'Any',
     meta: {
       title: 'anyRoute',
       hidden: true,

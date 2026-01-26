@@ -50,7 +50,7 @@ let loginForm = reactive({
 })
 
 // 用户名自定义校验规则
-const validatorUserName = (rule: any, value: any, callback: any) => {
+const validatorUserName = (_rule: any, value: any, callback: any) => {
   if (!value) {
     callback(new Error('用户名不能为空'))
   } else if (value.length < 3 || value.length > 10) {
@@ -61,7 +61,7 @@ const validatorUserName = (rule: any, value: any, callback: any) => {
 }
 
 // 密码自定义校验规则
-const validatorPassword = (rule: any, value: any, callback: any) => {
+const validatorPassword = (_rule: any, value: any, callback: any) => {
   if (!value) {
     callback(new Error('密码不能为空'))
   } else if (value.length < 6 || value.length > 15) {

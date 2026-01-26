@@ -6,6 +6,7 @@
       icon="plus"
       style="margin-bottom: 10px"
       @click="addTrademark"
+      v-has="`btn.Trademark.add`"
       >添加品牌</el-button
     >
 
@@ -13,18 +14,13 @@
       <el-table-column label="序号" width="80px" align="center" type="index"></el-table-column>
       <el-table-column label="品牌名称" align="center" prop="tmName"> </el-table-column>
       <el-table-column label="品牌logo" align="center">
-        <template #="{ row, $index }">
+        <template #="{ row }">
           <img :src="row.logoUrl" alt="" width="100" height="100" />
         </template>
       </el-table-column>
       <el-table-column label="品牌操作">
         <template #="{ row }">
-          <el-button
-            type="primary"
-            size="small"
-            icon="Edit"
-            @click="editTrademark(row)"
-          ></el-button>
+          <el-button type="primary" size="small" icon="Edit" @click="editTrademark()"></el-button>
           <el-popconfirm
             width="220"
             title="您确定要删除该品牌吗？"
@@ -99,8 +95,9 @@ import {
   reqHasTrademark,
   reqDeleteTrademark,
 } from '@/api/product/trademark'
-import { ElMessage, UploadProps, formEmits } from 'element-plus'
+import { ElMessage } from 'element-plus'
 import { GET_TOKEN } from '@/utils/token'
+import type { UploadProps } from 'element-plus'
 
 let total = ref<number>(0)
 let pageNo = ref<number>(1)
@@ -130,7 +127,7 @@ const getHasTrademark = async (pager = 1) => {
   }
 }
 
-const validatorTmName = (rule: any, value: any, callback: any) => {
+const validatorTmName = (_rule: any, value: any, callback: any) => {
   if (value.trim().length >= 1) {
     callback()
   } else {
@@ -138,7 +135,7 @@ const validatorTmName = (rule: any, value: any, callback: any) => {
   }
 }
 
-const validatorLogoUrl = (rule: any, value: any, callback: any) => {
+const validatorLogoUrl = (_rule: any, value: any, callback: any) => {
   if (value && value.trim() !== '') {
     callback()
   } else {
@@ -188,19 +185,19 @@ const addTrademark = () => {
   }
 }
 
-const editTrademark = (row: TradeMark) => {
+const editTrademark = () => {
   title.value = '修改品牌信息'
   dialogFormVisible.value = true
 
   trademarkForm.value = {
-    id: trademarkArr.value[0].id,
-    tmName: trademarkArr.value[0].tmName,
-    logoUrl: trademarkArr.value[0].logoUrl,
+    id: trademarkArr.value[0]?.id,
+    tmName: trademarkArr.value[0]?.tmName ?? '',
+    logoUrl: trademarkArr.value[0]?.logoUrl ?? '',
   }
 }
 
 const deleteTrademark = async (row: TradeMark) => {
-  let result: any = await reqDeleteTrademark(row.id)
+  let result: any = await reqDeleteTrademark(row.id!)
   if (result.code == 200) {
     ElMessage({
       type: 'success',
@@ -214,7 +211,7 @@ const deleteTrademark = async (row: TradeMark) => {
     })
   }
 }
-const handleAvatarSuccess: UploadProps['onSuccess'] = (response, uploadFile) => {
+const handleAvatarSuccess: UploadProps['onSuccess'] = (response) => {
   trademarkForm.value.logoUrl = response.data
   formRef.value.clearValidate('logoUrl')
 }

@@ -10,7 +10,7 @@ export default {
   install(app: any) {
     // 注册项目的全局组件
     Object.keys(allGLobalComponents).forEach((key) => {
-      app.component(key, allGLobalComponents[key])
+      app.component(key, allGLobalComponents[key as keyof typeof allGLobalComponents])
     })
 
     // 将element-plus图标组件注册为全局组件
