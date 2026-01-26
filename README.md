@@ -26,22 +26,22 @@
 
 ### 项目界面示意
 
-![login](.\screenShot\login.jpg)
+![login](./screenShot/login.jpg)
 
-![home](.\screenShot\home.jpg)
+![home](./screenShot/home.jpg)
 
-![screen](.\screenShot\screen.jpg)
+![screen](./screenShot/screen.jpg)
 
-![user](.\screenShot\user.jpg)
+![user](./screenShot/user.jpg)
 
-![role](.\screenShot\role.jpg)
+![role](./screenShot/role.jpg)
 
-![permission](.\screenShot\permission.jpg)
+![permission](./screenShot/permission.jpg)
 
-![attr](.\screenShot\attr.jpg)
+![attr](./screenShot/attr.jpg)
 
-![trademark](.\screenShot\trademark.jpg)
+![trademark](./screenShot/trademark.jpg)
 
-![spu](.\screenShot\spu.jpg)
+![spu](./screenShot/spu.jpg)
 
-![sku](.\screenShot\sku.jpg)
+![sku](./screenShot/sku.jpg)
