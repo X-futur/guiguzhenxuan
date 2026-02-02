@@ -1,7 +1,7 @@
 <template>
   <div class="layout_container">
     <!-- 左侧菜单栏 -->
-    <div class="layout_slider">
+    <div class="layout_slider" :class="{ fold: LayOutSettingStore.fold ? true : false }">
       <logo></logo>
       <!-- 展示菜单栏和滚动组件 -->
       <el-scrollbar class="scrollbar">
@@ -62,6 +62,10 @@ let $route = useRoute()
       .el-menu {
         border-right: none;
       }
+    }
+
+    &.fold {
+      width: $base-menu-min-width;
     }
   }
 
