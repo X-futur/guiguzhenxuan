@@ -85,6 +85,9 @@ const login = async () => {
   loading.value = true
   try {
     await useStore.userLogin(loginForm)
+    // 一登录成功自动刷新页面，进行路由鉴权
+    window.location.reload()
+
     let redirect: any = route.query.redirect
     router.push({ path: redirect || '/' })
     ElNotification({

@@ -27,6 +27,7 @@ import '@/permission'
 import 'element-plus/theme-chalk/dark/css-vars.css'
 
 import SvgIcon from '@/components/SvgIcon/index.vue'
+import { isHasButton } from '@/directive/has'
 
 // 获取实例对象
 const app = createApp(App)
@@ -42,6 +43,7 @@ app.use(router) // 使用路由
 
 app.use(pinia) // 安装状态管理
 app.component('SvgIcon', SvgIcon)
+isHasButton(app)
 
 // 挂载
 app.mount('#app')

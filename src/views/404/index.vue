@@ -20,13 +20,15 @@ const goHome = () => {
   background: yellowgreen;
   display: flex;
   justify-content: center;
+  align-items: center;
   img {
     width: 800px;
     height: 400px;
   }
   button {
-    width: 50px;
+    width: 100px;
     height: 50px;
+    color: #fff;
   }
 }
 </style>

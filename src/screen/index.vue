@@ -1,6 +1,6 @@
 <template>
   <div class="container">
-    <div class="screen">
+    <div class="screen" ref="screen">
       <div class="top">
         <Top />
       </div>
@@ -40,6 +40,39 @@ import Line from './components/line/index.vue'
 import Rank from './components/rank/index.vue'
 import Year from './components/year/index.vue'
 import Counter from './components/counter/index.vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+
+let screen = ref()
+
+// 定义设计稿尺寸
+const designWidth = 1920
+const designHeight = 1080 // 根据 bottom(1040) + top(40) 计算得出
+
+// 计算缩放比例
+function getScale(w = designWidth, h = designHeight) {
+  let ww = window.innerWidth / w
+  let wh = window.innerHeight / h
+  // 返回较小的那一个比例，确保内容完全显示在屏幕内
+  return ww < wh ? ww : wh
+}
+
+const updateScale = () => {
+  if (screen.value) {
+    screen.value.style.transform = `translate(-27%, -27%) scale(${getScale()})`
+  }
+}
+
+onMounted(() => {
+  // 初始化缩放
+  updateScale()
+  // 监听窗口大小变化
+  window.addEventListener('resize', updateScale)
+})
+
+onBeforeUnmount(() => {
+  // 移除监听
+  window.removeEventListener('resize', updateScale)
+})
 </script>
 
 <style lang="scss" scoped>
@@ -56,7 +89,7 @@ import Counter from './components/counter/index.vue'
     left: 50%;
     top: 50%;
     transform-origin: left top;
-    transform: translate(-50%, -50%);
+    // transform: translate(-50%, -50%);
 
     .top {
       width: 100%;

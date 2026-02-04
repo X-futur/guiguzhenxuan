@@ -12,8 +12,8 @@ import { SET_TOKEN, GET_TOKEN, REMOVE_TOKEN, CLEAR_ALL_STORAGE } from '@/utils/t
 import cloneDeep from 'lodash/cloneDeep'
 import router from '@/router'
 
-function filterAsyncRoute(asnycRoute: any, routes: any) {
-  return asnycRoute.filter((item: any) => {
+function filterAsyncRoute(asyncRoute: any, routes: any) {
+  return asyncRoute.filter((item: any) => {
     // console.log(item.name, routes)
     if (routes.includes(item.name)) {
       if (item.children && item.children.length > 0) {
